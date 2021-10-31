@@ -97,7 +97,6 @@
 - 참고
    - https://wiserloner.tistory.com/1162
    - https://sacko.tistory.com/44
-   - 뭔가 책 내용이 부실해서 이것저것 찾아봤는데.. 개념 이해가 부족해서인지 ㅠ 무슨 글을 봐도 잘 모르겠어요..?ㅜ
 
 #### 4.5.3 NiN 연결 (1x1 합성곱)
 - NiN : network-in-network
