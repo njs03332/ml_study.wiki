@@ -74,3 +74,44 @@
   - 연속된 다일레이션 합성곱은 수용장의 크기를 기하급수적으로 늘려줌
   - 수용장(receptive field): 신경망이 예측을 만들기 전에 바라보는 입력 공간의 크기
      - 위 그림에서는 다일레이션이 2일 때, 수용장의 크기는 5*5
+
+### 4.4 예제: CNN으로 성씨 분류하기
+책 실습코드 확인
+
+### 4.5 CNN에 관한 추가 내용
+* CNN이 널리 사용되는데 중요한 역할을 하는 핵심적인 추가 요소 소개
+* 현대적인 CNN 구조에서는 보통 이런 기법을 동시에 사용
+
+#### 4.5.1 풀링 pooling
+- 고차원 특성 맵을 저차원 특성 맵으로 요약하는 연산
+- 통계적으로 약하고 크기가 큰 특성 맵을 강하고 작은 특성 맵으로 개선 할 수 있음
+- 특성 맵의 국부적인 영역에 적용하는 합, 평균, 최댓값과 같은 산술 연산 
+   - 각각 합 풀링, 평균 풀링, 최대 풀링 이라고 함
+   - 최대 풀링 예시 (출처: https://wikidocs.net/62306)
+   - <img width="378" alt="image" src="https://user-images.githubusercontent.com/26505830/139271015-c069f95e-a33f-46bf-917d-c851a3d79123.png">
+
+#### 4.5.2 배치 정규화 batch normalization (BatchNorm) ??????????
+- CNN을 만들 때 자주 사용되는 층
+- CNN의 출력에 적용되어 활성화값의 평균이 0이고 단위 분산이 되도록 만들어 줌
+- 모델이 파라미터 초기화에 덜 민감하게 만들고 학습률 튜닝을 단순화
+- 참고
+   - https://wiserloner.tistory.com/1162
+   - https://sacko.tistory.com/44
+   - 뭔가 책 내용이 부실해서 이것저것 찾아봤는데.. 개념 이해가 부족해서인지 ㅠ 무슨 글을 봐도 잘 모르겠어요..?ㅜ
+
+#### 4.5.3 NiN 연결 (1x1 합성곱)
+- NiN : network-in-network
+- kernerl_size=1 인 합성곱 커널을 사용
+- 1x1 합성곱은 채널에 걸쳐 동작하는 완전 연결 층과 비슷함 
+   - 채널이 많은 특성 맵을 얕은 특성 맵으로 매핑하는데 유용
+   - 소량의 파라미터로 비선형성을 추가로 주입할 수 있는 저렴한 방법
+- 참고: https://oi.readthedocs.io/en/latest/computer_vision/cnn/nin.html
+
+#### 4.5.4 잔차 연결 / 잔차 블록
+- 잔차 연결 : residual connection (= 스킵 연결 skip connection)
+- 층이 100개 이상인 진짜 깊은 신경망을 가능하게 한 CNN의 중요한 트렌드
+- 잔차 블록 (residual block) 의 출력 = conv(입력) + 입력
+   - conv: 합성곱 함수
+- 합성곱 출력에 입력을 더하려면 같은 크기를 유지해야 함
+   - 이를 위해 보통 합성곱 하기 전에 패딩을 추가 (0을 추가하여 크기 동일하게 맞춤)
+- 참고: https://velog.io/@kangtae/논문리뷰-Identity-Mappings-in-Deep-Residual-Networks
