@@ -57,3 +57,35 @@ print(mc._semiprivate) # “Hello”
 print(mc.__superprivate) # Error
 ```
 <br>
+
+
+### string.punctuation
+string.punctuation: 구두점 모음 string
+
+```python
+# command
+print(string.punctuation, '\ntype: ', type(string.punctuation))
+
+# output
+!"#$%&'()*+,-./:;<=>?@[\]^_`{|}~ 
+type:  <class 'str'>
+```
+
+<br>
+
+### unpacking **
+
+```python3
+dict_ = {'a': 1, 'b': 2}
+
+def function_return_json(d):
+    return function_print(**d)
+
+def function_print(a, b):
+    print(a, b)
+    
+function_return_json(dict_)
+
+# output
+1 2
+```
