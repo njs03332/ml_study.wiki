@@ -185,3 +185,35 @@
 ---
 
 * 참고할만한 사이트: PyTorch로 시작하는 딥 러닝 입문 https://wikidocs.net/book/2788
+
+#### 3.6.3 Vocabulary, Vectorizer, DataLoader 클래스
+91쪽.
+- 원 핫 벡터의 제약: 희소한 배열, 단어 순서를 무시한다
+- 다음 장에서 이러한 제약을 줄이는 다른 방법 소개 -> CNN
+
+#### 3.6.4 퍼셉트론 분류기
+- pyTorch `nn.Module`에 대하여
+  - `forward` 함수만 정의하고 나면, (변화도를 계산하는) `backward` 함수는 autograd 를 사용하여 자동으로 정의됨
+  - 모델의 학습 가능한 매개변수들은 `.parameters()` 에 의해 반환됨
+  - `forward()` 함수는 객체를 데이터와 함께 호출하면 자동으로 실행됨 
+    - 예) model이란 이름의 객체를 생성 후, `model(입력 데이터)`와 같은 형식으로 객체를 호출하면 자동으로 forward 연산이 수행됨
+  - `state_dict()` : In PyTorch, the learnable parameters (i.e. weights and biases) of a torch.nn.Module model are contained in the model’s parameters (accessed with model.parameters()). A state_dict is simply a Python dictionary object that maps each layer to its parameter tensor.
+
+참고자료: https://wikidocs.net/60036, https://tutorials.pytorch.kr/beginner/blitz/neural_networks_tutorial.html, https://pytorch.org/tutorials/recipes/recipes/what_is_state_dict.html
+
+#### 3.6.5 모델 훈련
+- 모델 저장: `torch.save`
+  - https://jdjin3000.tistory.com/17
+- `args`의 `early_stopping_criteria` = patience에 해당
+  - patience: 개선이 안된다고 바로 종료시키지 않고, 개선을 위해 몇번의 에포크를 기다릴지 설정하는 값
+  - 예) 5번 이상 연속으로 손실이 나빠지면 훈련을 조기종료함
+  - `update_train_state` 함수에서 `if loss_t >= train_state['early_stopping_best_val']:`
+    - 연속 5번 이상 손실이 특정값(`train_state['early_stopping_best_val']`)보다 크면 stop early
+- `loss_t = loss.item()`
+  - `t.item()` for a tensor t simply converts it to python's default float32
+  - we use `t.item()` to maintain running loss instead of t because PyTorch tensors store history of its values which might overload your GPU very soon
+  - https://stackoverflow.com/questions/61092523/what-is-running-loss-in-pytorch-and-how-is-it-calculated
+- Learning rate scheduler
+  - 학습이 진행되면서 학습률을 그 상황에 맞게 가변적으로 적당하게 변경될 수 있다면 더 낮은 손실값을 얻을 수 있습니다. 이를 위해 학습률을 스케쥴이 필요합니다.
+  - 예) `ReduceLROnPlateau`: 원하는 에폭마다, 이전 학습률 대비 변경폭에 따라 학습률을 감소시켜주는 방식
+  - http://www.gisdeveloper.co.kr/?p=8443
