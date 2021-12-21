@@ -111,6 +111,53 @@ https://excelsior-cjh.tistory.com/177
 {'@': 0, 'T': 1, 'o': 2, 't': 3, 'a': 4, 'h': 5, 'A': 6, 'b': 7, 'u': 8, 'd': 9, 'F': 10, 'k': 11, 'r': 12, 'y': 13, 'S': 14, 'e': 15, 'g': 16, 'C': 17, 'm': 18, 'H': 19, 'i': 20, 'K': 21, 'n': 22, 'W': 23, 's': 24, 'f': 25, 'G': 26, 'M': 27, 'l': 28, 'B': 29, 'z': 30, 'N': 31, 'I': 32, 'w': 33, 'D': 34, 'Q': 35, 'j': 36, 'E': 37, 'R': 38, 'Z': 39, 'c': 40, 'Y': 41, 'J': 42, 'L': 43, 'O': 44, '-': 45, 'P': 46, 'X': 47, 'p': 48, ':': 49, 'v': 50, 'U': 51, '1': 52, 'V': 53, 'x': 54, 'q': 55, 'é': 56, 'É': 57, "'": 58, 'ß': 59, 'ö': 60, 'ä': 61, 'ü': 62, 'ú': 63, 'à': 64, 'ò': 65, 'è': 66, 'ó': 67, 'Ś': 68, 'ą': 69, 'ń': 70, 'á': 71, 'ż': 72, 'õ': 73, 'í': 74, 'ñ': 75, 'Á': 76}
 <br>
 
+#### Tensor Size
+
+```python
+import torch
+import torch.nn as nn
+
+init_num_channels=77 # feature dim = voca size
+num_channels=256
+batch_size=128
+max_surname_len=17 # surname 중 가장 긴 것
+
+x = torch.rand(batch_size,init_num_channels,max_surname_len) # 128, 77, 17
+print('input_size:', x.shape)
+conv1d = nn.Conv1d(init_num_channels, num_channels, kernel_size=3) # 77, 256
+print('kernel_size:', conv1d.weight.shape)
+out = conv1d(x)
+print('output_size:',out.shape)
+
+# input_size: torch.Size([128, 77, 17])
+# kernel_size: torch.Size([256, 77, 3])
+# output_size: torch.Size([128, 256, 15])
+```
+
+- conv1d에서의 kernel size ?
+(Input Size) = (Batch_size, init_num_channels, max_surname_len) = (128, 77, 17)
+
+```python
+# 배치 하나만 표현했을 때,
+[ [ [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
+    ...
+    [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+
+                        ... ...
+ 
+    [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
+    ...
+    [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] ] ]
+```
+
+<p align="center"><img src="https://user-images.githubusercontent.com/50584633/146201988-c2505984-3e08-41f8-b1b9-450dfcb1adaa.png" alt="drawing" width="700"></p>
+
+참고: https://sanghyu.tistory.com/24
+
 ### 4.5 CNN에 관한 추가 내용
 * CNN이 널리 사용되는데 중요한 역할을 하는 핵심적인 추가 요소 소개
 * 현대적인 CNN 구조에서는 보통 이런 기법을 동시에 사용
